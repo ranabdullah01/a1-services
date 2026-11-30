@@ -1,17 +1,30 @@
 // Mobile menu
 const toggle = document.getElementById('menuToggle');
 const nav = document.getElementById('nav');
-toggle.addEventListener('click', () => {
-  toggle.classList.toggle('open');
-  nav.classList.toggle('open');
+const header = document.getElementById('header');
+
+function setMenuOpen(open) {
+  toggle.classList.toggle('open', open);
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+
+toggle.addEventListener('click', () => setMenuOpen(!nav.classList.contains('open')));
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
+document.addEventListener('click', e => {
+  if (nav.classList.contains('open') && !header.contains(e.target)) setMenuOpen(false);
 });
-nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  toggle.classList.remove('open');
-  nav.classList.remove('open');
-}));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) {
+    setMenuOpen(false);
+    toggle.focus();
+  }
+});
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 960 && nav.classList.contains('open')) setMenuOpen(false);
+});
 
 // Header shadow on scroll
-const header = document.getElementById('header');
 window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
 
 // Reveal on scroll
