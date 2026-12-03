@@ -39,20 +39,51 @@ document.querySelectorAll('[data-service]').forEach(link => {
   link.addEventListener('click', () => { serviceSelect.value = link.dataset.service; });
 });
 
-// Forms (frontend only): show confirmation, then open SMS/phone fallback
+// Forms (Formspree AJAX submission)
 const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 4500);
+}
+
 document.querySelectorAll('[data-form]').forEach(form => {
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    const body = `New quote request - A1 Services%0AName: ${data.name || ''}%0APhone: ${data.phone || ''}%0AService: ${data.service || ''}${data.state ? '%0AState: ' + data.state : ''}${data.message ? '%0AMessage: ' + encodeURIComponent(data.message) : ''}`;
-    toast.textContent = `Thank you${data.name ? ', ' + data.name.split(' ')[0] : ''}! We'll call you shortly.`;
-    toast.classList.add('show');
-    setTimeout(() => toast.classList.remove('show'), 4500);
-    form.reset();
-    // On mobile, open a pre-filled text message to the business number
-    if (/Android|iPhone|iPad/i.test(navigator.userAgent)) {
-      setTimeout(() => { window.location.href = `sms:+12142044050?&body=${body}`; }, 800);
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn ? submitBtn.textContent : '';
+    const formData = new FormData(form);
+    const firstName = (formData.get('name') || '').toString().trim().split(' ')[0];
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+    }
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { Accept: 'application/json' }
+      });
+
+      if (res.ok) {
+        showToast(`Thank you${firstName ? ', ' + firstName : ''}! Your request has been sent. We'll call you shortly.`);
+        form.reset();
+      } else {
+        const err = await res.json().catch(() => ({}));
+        const msg = err.errors ? err.errors.map(x => x.message).join(', ') : 'Could not send request. Please call (214) 204-4050.';
+        showToast(msg);
+      }
+    } catch {
+      showToast('Network error. Please try again or call (214) 204-4050.');
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
     }
   });
 });

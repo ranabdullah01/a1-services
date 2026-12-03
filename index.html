@@ -92,7 +92,9 @@
       <div class="hero-card reveal">
         <h3>Request a Free Estimate</h3>
         <p>Our team will contact you shortly to confirm your appointment.</p>
-        <form class="quick-form" data-form>
+        <form class="quick-form" action="https://formspree.io/f/mnpvavpe" method="POST" data-form>
+          <input type="hidden" name="_subject" value="New Free Estimate Request - A1 Services" />
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
           <input type="text" name="name" placeholder="Full name" required />
           <input type="tel" name="phone" placeholder="Phone number" required />
           <select name="service" required>
@@ -306,7 +308,9 @@
           </div>
         </div>
       </div>
-      <form class="contact-form reveal" data-form id="contactForm">
+      <form class="contact-form reveal" action="https://formspree.io/f/mnpvavpe" method="POST" data-form id="contactForm">
+        <input type="hidden" name="_subject" value="New Appointment Request - A1 Services" />
+        <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
         <h3>Request an Appointment</h3>
         <div class="form-row">
           <label>Full Name<input type="text" name="name" required /></label>

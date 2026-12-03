@@ -26,7 +26,8 @@ h1, h2, h3, h4, h5 { font-family: var(--head); line-height: 1.2; color: var(--na
 .ic-lg { width: 34px; height: 34px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
 /* Buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .8rem 1.4rem; border-radius: 6px; font-weight: 600; font-size: .94rem; border: 1.5px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s; font-family: inherit; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; padding: .8rem 1.4rem; border-radius: 6px; font-weight: 600; font-size: .94rem; border: 1.5px solid transparent; cursor: pointer; transition: background .2s, color .2s, border-color .2s, transform .2s, opacity .2s; font-family: inherit; white-space: nowrap; }
+.btn:disabled { opacity: .7; cursor: not-allowed; }
 .btn-lg { padding: 1rem 1.7rem; font-size: 1rem; }
 .btn-block { width: 100%; }
 .btn-primary { background: var(--accent); color: #fff; }
