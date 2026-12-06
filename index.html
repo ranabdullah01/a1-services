@@ -96,7 +96,8 @@
           <input type="hidden" name="_subject" value="New Free Estimate Request - A1 Services" />
           <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" />
           <input type="text" name="name" placeholder="Full name" required />
-          <input type="tel" name="phone" placeholder="Phone number" required />
+          <input type="tel" name="phone" placeholder="Phone number" autocomplete="tel" required />
+          <input type="text" name="address" placeholder="Home address" autocomplete="street-address" required />
           <select name="service" required>
             <option value="">Service needed</option>
             <option>Air Duct Cleaning</option>
@@ -314,8 +315,9 @@
         <h3>Request an Appointment</h3>
         <div class="form-row">
           <label>Full Name<input type="text" name="name" required /></label>
-          <label>Phone Number<input type="tel" name="phone" required /></label>
+          <label>Phone Number<input type="tel" name="phone" autocomplete="tel" required /></label>
         </div>
+        <label>Home Address<input type="text" name="address" placeholder="Street address, city, ZIP code" autocomplete="street-address" required /></label>
         <div class="form-row">
           <label>Email Address<input type="email" name="email" /></label>
           <label>State
